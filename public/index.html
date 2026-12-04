@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Summarizer</title>
+  <meta name="description" content="Upload a research paper and get a short extractive summary and its key terms. PDF, Word and text files,">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>Paper Summarizer</div>
+      <div class="topmeta">TextRank &middot; Graph &middot; Heap &middot; Hash Map</div>
+    </header>
+
+    <section class="hero">
+      <h1>Summarize a research paper in seconds</h1>
+      <p>Upload a paper and get a short summary together with the key terms it is built around. Supports PDF, Word and plain text files.</p>
+    </section>
+
+    <noscript><div class="notice">This page needs JavaScript to work.</div></noscript>
+
+    <section class="input" aria-label="Input">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-upload-btn" aria-selected="true" aria-controls="panel-upload">Upload file</button>
+        <button class="tab" role="tab" id="tab-paste-btn" aria-selected="false" aria-controls="panel-paste">Paste text</button>
+      </div>
+
+      <div id="panel-upload" role="tabpanel">
+        <label class="dropzone" id="dropzone" for="file">
+          <input type="file" id="file" accept=".pdf,.docx,.txt,.md">
+          <span class="drop-main" id="drop-main">Drag and drop a file here, or <u>browse</u></span>
+          <span class="drop-hint" id="drop-hint">PDF, DOCX, TXT or MD, up to 4 MB</span>
+          <span class="file-chip" id="file-chip" hidden>
+            <span id="file-name"></span>
+            <button type="button" id="file-remove" aria-label="Remove file">&times;</button>
+          </span>
+        </label>
+      </div>
+
+      <div id="panel-paste" role="tabpanel" hidden>
+        <textarea id="text" rows="9" placeholder="Paste the abstract, a section, or the full text of a paper here"></textarea>
+      </div>
+
+      <div class="sliders">
+        <div class="slider">
+          <label for="sentences">Summary length (sentences) <output id="sentences-out">7</output></label>
+          <input type="range" id="sentences" min="3" max="20" value="7">
+        </div>
+        <div class="slider">
+          <label for="keywords">Number of keywords <output id="keywords-out">12</output></label>
+          <input type="range" id="keywords" min="5" max="30" value="12">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="go" type="button">Summarize</button>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div id="empty" class="empty"><strong>Upload a paper to get started</strong>Your summary and keywords will appear here.</div>
+
+    <section id="results" hidden>
+      <div class="card">
+        <div class="card-title"><span>Summary</span> &middot; <span id="source"></span></div>
+        <ol class="summary-list" id="summary-list"></ol>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Keywords</div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="v" id="stat-words">0</div><div class="l">Words in file</div></div>
+        <div class="stat"><div class="v" id="stat-sentences">0</div><div class="l">Sentences analysed</div></div>
+        <div class="stat"><div class="v" id="stat-edges">0</div><div class="l">Similarity links in graph</div></div>
+      </div>
+
+      <details>
+        <summary>Keyword frequency</summary>
+        <div class="bars" id="bars"></div>
+      </details>
+
+      <details>
+        <summary>Sentence ranking (TextRank scores)</summary>
+        <ol class="ranking" id="ranking"></ol>
+      </details>
+
+      <button class="btn secondary" id="download" type="button">Download summary</button>
+    </section>
+
+    <footer class="footer">
+      <span>Extractive summarization with TextRank</span>
+      <span>Your file is processed in memory and not stored</span>
+    </footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
