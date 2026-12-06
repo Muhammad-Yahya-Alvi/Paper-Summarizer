@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const MAX_BYTES = 4 * 1024 * 1024;                       // the server limit is about 4.4 MB
+  const MAX_BYTES = 4 * 1024 * 1024;                       
   const EXTENSIONS = [".pdf", ".docx", ".txt", ".md"];
   const state = { tab: "upload", file: null, result: null, busy: false };
 
