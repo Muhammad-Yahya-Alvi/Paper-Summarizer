@@ -71,7 +71,7 @@ def split_sentences(text, min_words=6, max_words=70):
         n_words = len(p.split())
         letters = sum(c.isalpha() for c in p)
         if min_words <= n_words <= max_words and letters > 0.6 * len(p):
-            sentences.append(p)          # skip tiny / huge / number-heavy junk
+            sentences.append(p)          # skip tiny // huge / number-heavy junk
     return sentences
 
 
