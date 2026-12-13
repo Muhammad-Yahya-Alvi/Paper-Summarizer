@@ -8,7 +8,7 @@ repeated inside a single sentence.
 from .heap import top_k
 from .preprocess import STOPWORDS
 
-# Low-information words that are common in papers but make poor keywords.
+# These words Low-information words that are common in papers but make poor keywords.
 GENERIC = set("""
 paper papers study studies work works result results approach approaches method methods
 number numbers way ways case cases example examples different important general following
