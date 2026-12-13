@@ -121,7 +121,7 @@ assets/                 images used in this README
 
 ## License
 
-[MIT](LICENSE)
+[MIT](README.md)
 
 
 ## English-only summarization
