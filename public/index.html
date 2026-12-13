@@ -29,6 +29,7 @@
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-upload-btn" aria-selected="true" aria-controls="panel-upload">Upload file</button>
         <button class="tab" role="tab" id="tab-paste-btn" aria-selected="false" aria-controls="panel-paste">Paste text</button>
+        <button class="tab" role="tab" id="tab-code-btn" aria-selected="false" aria-controls="panel-code">Summarize code</button>
       </div>
 
       <div id="panel-upload" role="tabpanel">
@@ -47,7 +48,31 @@
         <textarea id="text" rows="9" placeholder="Paste the abstract, a section, or the full text of a paper here"></textarea>
       </div>
 
-      <div class="sliders">
+      <div id="panel-code" role="tabpanel" hidden>
+        <div class="code-tools">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="auto">Auto-detect</option>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="java">Java</option>
+            <option value="csharp">C#</option>
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="php">PHP</option>
+            <option value="ruby">Ruby</option>
+          </select>
+          <button type="button" class="btn secondary small" id="code-file-btn">Open a code file</button>
+          <input type="file" id="code-file" accept=".py,.js,.jsx,.mjs,.ts,.tsx,.java,.cs,.c,.h,.cpp,.cc,.hpp,.go,.rs,.php,.rb" hidden>
+          <span class="code-file-name" id="code-file-name" hidden></span>
+        </div>
+        <textarea id="code" rows="12" spellcheck="false" placeholder="Paste a function, a class, or a whole source file here"></textarea>
+      </div>
+
+      <div class="sliders" id="sliders">
         <div class="slider">
           <label for="sentences">Summary length (sentences) <output id="sentences-out">7</output></label>
           <input type="range" id="sentences" min="3" max="20" value="7">
@@ -65,7 +90,7 @@
 
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 
-    <div id="empty" class="empty"><strong>Upload a paper to get started</strong>Your summary and keywords will appear here.</div>
+    <div id="empty" class="empty"><strong id="empty-title">Upload a paper to get started</strong><span id="empty-body">Your summary and keywords will appear here.</span></div>
 
     <section id="results" hidden>
       <div class="card">
@@ -95,6 +120,47 @@
       </details>
 
       <button class="btn secondary" id="download" type="button">Download summary</button>
+    </section>
+
+    <section id="code-results" hidden>
+      <div class="card">
+        <div class="card-title"><span>Code summary</span> &middot; <span id="code-source"></span></div>
+        <ol class="summary-list" id="code-summary-list"></ol>
+        <p class="code-note" id="code-note" hidden></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key terms</div>
+        <div class="chips" id="code-chips"></div>
+      </div>
+
+      <div class="card" id="code-imports-card">
+        <div class="card-title">Imports and dependencies</div>
+        <div class="chips" id="code-imports"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="v" id="code-stat-lines">0</div><div class="l">Lines of code</div></div>
+        <div class="stat"><div class="v" id="code-stat-functions">0</div><div class="l">Functions and methods</div></div>
+        <div class="stat"><div class="v" id="code-stat-edges">0</div><div class="l">Call links in graph</div></div>
+      </div>
+
+      <details open>
+        <summary>Functions and methods</summary>
+        <ol class="ranking" id="code-functions"></ol>
+      </details>
+
+      <details id="code-classes-box">
+        <summary>Classes and types</summary>
+        <ol class="ranking" id="code-classes"></ol>
+      </details>
+
+      <details>
+        <summary id="code-ranking-title">Most central functions (TextRank on the call graph)</summary>
+        <ol class="ranking" id="code-ranking"></ol>
+      </details>
+
+      <button class="btn secondary" id="code-download" type="button">Download summary</button>
     </section>
 
     <footer class="footer">

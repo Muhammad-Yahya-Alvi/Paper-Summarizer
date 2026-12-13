@@ -32,6 +32,7 @@ The summary is **extractive**: every sentence comes straight from the paper. No 
 - **Built for papers.** Removes the references section, citations (`[12]`, `(Smith et al., 2020)`), captions, headings and page numbers.
 - **Meaningful keywords.** Stopwords (the, and, is, who, ...), filler words and numbers are skipped; singular and plural are merged.
 - **Details.** Keyword frequency chart, TextRank score of every selected sentence, download as `.txt`.
+- **Code summarizer.** The **Summarize code** tab explains a source file: functions, classes, imports, complexity and the most central functions. Python, JavaScript, TypeScript, Java, C#, C, C++, Go, Rust, PHP and Ruby.
 - **Deployable on Vercel.** Python backend (Flask), plain HTML/CSS/JS frontend.
 
 ## How it works
@@ -49,6 +50,19 @@ The summary is **extractive**: every sentence comes straight from the paper. No 
 <p align="center">
   <img src="assets/textrank.svg" alt="TextRank scores converging" width="85%">
 </p>
+
+## Code summarizer
+
+The third tab, **Summarize code**, takes pasted code or a code file and describes it in plain English. It uses the same data structures as the paper summarizer, and the code is only read, never executed.
+
+1. **Scan** (`codesummary.py`): strings and comments are blanked out so they cannot be mistaken for code; lines are counted as code, comment or blank.
+2. **Parse**: Python is parsed with the standard `ast` module. The other languages use regular expressions plus brace matching. If Python code has a syntax error, a simpler text-based parser is used and the page says so.
+3. **Call graph** (`graph.py`): every function is a node, every call between two functions of the file is an edge.
+4. **Rank with TextRank** (`textrank.py`): the same PageRank-style iteration finds the functions the rest of the file is built around.
+5. **Select with the min-heap** (`heap.py`) the top functions and key terms. Key terms come from identifiers and comments and are counted with a hash map (`keywords.py`).
+6. **Describe**: sentences about size, imports, classes, central functions, the entry point, the most complex function and how much is documented. Each function gets its docstring or comment, or a description derived from its name (`build_graph` becomes "Builds graph.").
+
+Complexity is the number of branches plus one (`if`, loops, `and`/`or`, `catch`/`except` ...). Descriptions for languages other than Python are approximate, because they come from patterns and not from a full parser.
 
 ## Run it locally
 
@@ -77,12 +91,12 @@ print(result["summary"], result["keywords"])
 1. Push the repository to GitHub.
 2. Open [vercel.com/new](https://vercel.com/new), import the repository and press **Deploy**. No settings are needed.
 
-Limits of the online version: files up to **4 MB** and documents up to **2,000 sentences**. Pasting text always works.
+Limits of the online version: files up to **4 MB** and documents up to **2,000 sentences**. Pasting text always works. Code up to **300,000 characters** (about 8,000 lines).
 
 ## Project structure
 
 ```text
-app.py                  Flask backend: POST /api/summarize
+app.py                  Flask backend: POST /api/summarize, POST /api/summarize-code
 public/                 frontend (index.html, styles.css, app.js)
 paper_summarizer/
   extract.py            read PDF / DOCX / TXT and clean paper noise
@@ -92,6 +106,7 @@ paper_summarizer/
   heap.py               min-heap and top-K
   keywords.py           hash-map keyword ranking
   summarizer.py         ties the steps together
+  codesummary.py        code summarizer: scan, parse, call graph, TextRank, description
 tests/                  pytest tests      (python -m pip install pytest, then python -m pytest)
 examples/               sample article, PDF and DOCX
 assets/                 images used in this README
@@ -102,6 +117,7 @@ assets/                 images used in this README
 - English text only. Text in another language is refused with a clear message.
 - Scanned PDFs (pages as images) have no text and would need OCR.
 - Some two-column PDFs interleave columns while extracting.
+- Code summaries for languages other than Python are pattern based and can miss unusual syntax (for example macros or generated code).
 
 ## License
 

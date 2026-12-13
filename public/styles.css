@@ -100,3 +100,15 @@ details > :last-child{ margin-bottom:18px; }
   .bar{ grid-template-columns:96px 1fr 30px; }
 }
 
+/* code summarizer */
+.code-tools{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-bottom:12px; }
+.code-tools label{ font-size:13.5px; font-weight:500; }
+select{ font:inherit; font-size:14px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:#000; }
+select:focus-visible{ outline:2px solid #000; outline-offset:2px; }
+.btn.small{ font-size:13.5px; padding:8px 16px; }
+.code-file-name{ font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
+#code{ font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:13px; line-height:1.55; white-space:pre; overflow:auto; tab-size:4; }
+.code-note{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; }
+.code-meta{ display:block; color:var(--muted); font-size:12.5px; margin-top:2px; }
+.chip.plain{ padding:6px 12px; }
+@media (max-width:640px){ .code-tools .btn{ width:auto; } select{ max-width:100%; } }

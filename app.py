@@ -7,6 +7,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
+from paper_summarizer.codesummary import MAX_CODE_CHARS, summarize_code
 from paper_summarizer.extract import clean_paper_text, read_file
 from paper_summarizer.preprocess import is_english, is_english_sentence, split_sentences
 from paper_summarizer.summarizer import summarize
@@ -76,6 +77,25 @@ def api_summarize():
         "keywords": [{"word": w, "count": c} for w, c in r["keywords"]],
         "ranking": [{"sentence": s, "score": round(score, 6)} for s, score in r["ranking"]],
     })
+
+
+@app.post("/api/summarize-code")
+def api_summarize_code():
+    """Summarize source code. JSON body: {"code": "...", "language": "auto", "filename": "", "keywords": 10}"""
+    body = request.get_json(silent=True) or {}
+    code = body.get("code")
+    if not isinstance(code, str) or not code.strip():
+        return error("No code yet. Paste some code, then press Summarize.")
+    language = str(body.get("language") or "auto")
+    filename = str(body.get("filename") or "")[:200]
+    try:
+        result = summarize_code(code, language, filename, number(body.get("keywords"), 1, 30, 10))
+    except ValueError as e:
+        return error(str(e), 413 if len(code) > MAX_CODE_CHARS else 422)
+    except Exception:
+        return error("This code could not be analysed. Check that the right language is selected and try again.", 422)
+    result["source"] = filename or "Pasted code"
+    return jsonify(result)
 
 
 # Local use only: on Vercel the CDN serves public/ before these routes are reached.
